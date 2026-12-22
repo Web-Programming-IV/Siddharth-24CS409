@@ -1,0 +1,21 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - server.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/server.js)
+  - package.json  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/package.json)
+  - .env.example  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/.env.example)
+  - models/User.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/models/User.js)
+  - models/DailyLog.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/models/DailyLog.js)
+  - models/GroceryState.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/models/GroceryState.js)
+  - middleware/authMiddleware.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/middleware/authMiddleware.js)
+  - utils/nutritionCalc.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/utils/nutritionCalc.js)
+  - data/mealPlans.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/data/mealPlans.js)
+  - routes/authRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/authRoutes.js)
+  - routes/profileRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/profileRoutes.js)
+  - routes/dietRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/dietRoutes.js)
+  - routes/mealRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/mealRoutes.js)
+  - routes/weeklyMealRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/weeklyMealRoutes.js)
+  - routes/trackerRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/trackerRoutes.js)
+  - routes/groceryRoutes.js  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/groceryRoutes.js)
