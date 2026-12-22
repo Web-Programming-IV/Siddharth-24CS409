@@ -1,0 +1,10 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - index.html  (from Experiment 1 - Introduction to MERN Stack/web/index.html)
+  - src/main.jsx  (from Experiment 1 - Introduction to MERN Stack/web/src/main.jsx)
+  - public/favicon.svg  (from Experiment 1 - Introduction to MERN Stack/web/public/favicon.svg)
+  - vite.config.js  (from shared/web/vite.config.js)
+  - package.json  (from shared/web/package.json)
