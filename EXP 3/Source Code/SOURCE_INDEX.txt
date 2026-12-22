@@ -1,0 +1,15 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - src/App.jsx  (from Experiment 3 - Building the Frontend with React/web/src/App.jsx)
+  - src/App.css  (from Experiment 3 - Building the Frontend with React/web/src/App.css)
+  - src/index.css  (from Experiment 3 - Building the Frontend with React/web/src/index.css)
+  - src/groceryData.js  (from Experiment 3 - Building the Frontend with React/web/src/groceryData.js)
+  - src/components/Icons.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/Icons.jsx)
+  - src/components/Charts.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/Charts.jsx)
+  - src/components/LandingPage.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/LandingPage.jsx)
+  - src/components/WaterTrackerView.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/WaterTrackerView.jsx)
+  - src/components/GroceryListView.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/GroceryListView.jsx)
+  - src/components/SettingsView.jsx  (from Experiment 3 - Building the Frontend with React/web/src/components/SettingsView.jsx)
