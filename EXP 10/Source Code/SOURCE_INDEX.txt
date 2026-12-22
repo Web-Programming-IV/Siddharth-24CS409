@@ -1,0 +1,8 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - vite.config.js  (from shared/web/vite.config.js)
+  - backend.env.example  (from Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/.env.example)
+  - dist-index.html  (from Experiment 10 - Deployment of MERN Application on Cloud/web/dist/index.html)
