@@ -1,0 +1,6 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - api.js  (from Experiment 6 - Connecting Frontend with Backend/web/src/api.js)
