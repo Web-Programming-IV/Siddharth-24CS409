@@ -1,0 +1,8 @@
+Curated source files belonging to this experiment for academic review.
+Live runtime files remain in their original web/ and backend/ directories.
+No .env secrets, node_modules, or build caches are included.
+
+Included files:
+  - components/DailyDietView.jsx  (from Experiment 8 - Integrating MongoDB with React for Data Display/web/src/components/DailyDietView.jsx)
+  - components/WeeklyPlanView.jsx  (from Experiment 8 - Integrating MongoDB with React for Data Display/web/src/components/WeeklyPlanView.jsx)
+  - components/NutritionView.jsx  (from Experiment 8 - Integrating MongoDB with React for Data Display/web/src/components/NutritionView.jsx)
