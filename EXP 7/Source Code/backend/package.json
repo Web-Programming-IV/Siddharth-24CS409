@@ -1,0 +1,25 @@
+{
+  "name": "nutriplan-exp7-websockets-backend",
+  "version": "1.0.0",
+  "description": "Experiment 7 - Real-Time Web Application using WebSockets (Standalone NutriPlan Live Sync Hub)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "websockets",
+    "ws",
+    "express",
+    "real-time",
+    "bidirectional",
+    "web-programming-iv"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ws": "^8.18.1"
+  }
+}

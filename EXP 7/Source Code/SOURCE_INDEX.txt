@@ -1,0 +1,12 @@
+Curated source files belonging to Experiment 7 (Real-Time Web Application using WebSockets).
+Standalone NutriPlan Live Sync Hub — kept separate from the main Smart Diet Planner app, mobile app, main backend, and Experiments 1-6/8-10.
+No .env secrets, credentials, node_modules, or build caches are included.
+
+Included files:
+  - backend/package.json          (Node.js/Express/ws dependency manifest)
+  - backend/package-lock.json     (Locked dependency versions)
+  - backend/server.js             (HTTP + WebSocket RFC 6455 server on port 5007)
+  - frontend/index.html           (Live Sync Hub UI markup)
+  - frontend/styles.css           (NutriPlan-themed responsive styling)
+  - frontend/app.js               (Native WebSocket client with auto-reconnect, RTT ping, typing indicator & frame inspector)
+  - frontend/favicon.svg          (NutriPlan leaf icon)

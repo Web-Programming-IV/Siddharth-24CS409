@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Experiment 7 - Real-Time Web Application using WebSockets. NutriPlan Live Sync Hub demonstrating bidirectional hydration sync, meal check-ins, presence, and chat."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>NutriPlan Live Sync Hub — EXP 7 WebSockets</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 5C12 5 6.5 9 5.5 16.5C10 16.5 14.5 14.5 17 10.5C14 12.5 10.5 13.5 7.5 14.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 19L9 15" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">NutriPlan Live Sync Hub</div>
+          <div class="brand-subtitle">EXP 7 · REAL-TIME WEBSOCKETS (RFC 6455)</div>
+        </div>
+      </div>
+
+      <div class="status-cluster">
+        <span class="pill" id="connectionPill">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Connecting…</span>
+        </span>
+        <span class="pill pill-subtle" id="latencyPill">RTT: -- ms</span>
+        <span class="pill pill-subtle" id="clientCountPill">0 active</span>
+        <button class="btn btn-outline btn-sm" id="pingBtn" type="button">Ping</button>
+        <button class="btn btn-outline btn-sm" id="toggleConnBtn" type="button">Disconnect</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="identity-bar">
+        <form id="identityForm" class="identity-form">
+          <label for="nameInput">Session Name</label>
+          <input id="nameInput" type="text" maxlength="32" placeholder="e.g., Siddharth" required />
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option value="Member">Member</option>
+            <option value="Nutritionist">Nutritionist</option>
+          </select>
+          <button class="btn btn-primary btn-sm" type="submit">Update Identity</button>
+        </form>
+        <div class="endpoint-tag" id="endpointTag">ws://localhost:5007/ws</div>
+      </section>
+
+      <div id="bannerError" class="banner banner-error hidden" role="alert"></div>
+
+      <section class="workspace-grid">
+        <!-- Column 1: Real-time Hydration & Meal Sync -->
+        <div class="stack">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Live Hydration Sync</h2>
+                <p class="muted">Changes broadcast instantaneously across every open session</p>
+              </div>
+              <span class="badge" id="hydrationUpdatedBy">Synced</span>
+            </div>
+
+            <div class="hydration-display">
+              <div class="hydration-value"><span id="hydrationValue">0</span> <small>/ <span id="hydrationTarget">2500</span> ml</small></div>
+              <div class="hydration-percent" id="hydrationPercent">0%</div>
+            </div>
+
+            <div class="progress-track" aria-label="Hydration progress">
+              <div class="progress-fill" id="hydrationBar" style="width: 0%"></div>
+            </div>
+
+            <div class="hydration-actions">
+              <button class="btn btn-outline" id="waterMinusBtn" type="button">-250 ml</button>
+              <button class="btn btn-primary" id="waterPlusBtn" type="button">+250 ml Glass</button>
+              <button class="btn btn-ghost" id="waterResetBtn" type="button">Reset</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Daily Meal Check-Ins</h2>
+                <p class="muted">Toggle any meal to sync completion across browser tabs</p>
+              </div>
+              <span class="badge" id="mealSummaryBadge">0 / 5 · 0 kcal</span>
+            </div>
+
+            <ul class="meal-list" id="mealList"></ul>
+          </article>
+        </div>
+
+        <!-- Column 2: Bidirectional Chat -->
+        <article class="card chat-card">
+          <div class="card-head">
+            <div>
+              <h2>Real-Time Nutrition Chat</h2>
+              <p class="muted">Full-duplex messaging with live typing indicators</p>
+            </div>
+            <span class="badge badge-soft">Bidirectional</span>
+          </div>
+
+          <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+          <div class="typing-indicator" id="typingIndicator">&nbsp;</div>
+
+          <div class="quick-replies">
+            <button type="button" class="chip" data-quick="Drank a fresh glass of water!">💧 Drank water</button>
+            <button type="button" class="chip" data-quick="Lunch completed on schedule.">🥗 Logged lunch</button>
+            <button type="button" class="chip" data-quick="Great hydration pace today!">✅ Great pace</button>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input
+              id="chatInput"
+              type="text"
+              maxlength="500"
+              placeholder="Send a live WebSocket message…"
+              autocomplete="off"
+              required
+            />
+            <button class="btn btn-primary" id="sendChatBtn" type="submit">Send</button>
+          </form>
+        </article>
+
+        <!-- Column 3: Presence & WebSocket Frame Inspector -->
+        <div class="stack">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Connected Sessions</h2>
+                <p class="muted">Live WebSocket client registry</p>
+              </div>
+              <span class="badge" id="presenceBadge">0 online</span>
+            </div>
+            <ul class="presence-list" id="presenceList"></ul>
+          </article>
+
+          <article class="card inspector-card">
+            <div class="card-head">
+              <div>
+                <h2>WebSocket Frame Inspector</h2>
+                <p class="muted">Live bidirectional JSON frames (OUT / IN)</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="clearFramesBtn" type="button">Clear</button>
+            </div>
+            <ul class="frame-log" id="frameLog"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
