@@ -1,12 +1,18 @@
-Curated source files belonging to Experiment 7 (Real-Time Web Application using WebSockets).
-Standalone NutriPlan Live Sync Hub — kept separate from the main Smart Diet Planner app, mobile app, main backend, and Experiments 1-6/8-10.
-No .env secrets, credentials, node_modules, or build caches are included.
+Experiment 7 - Real-Time Web Application using WebSockets (Source Index)
+=========================================================================
 
-Included files:
-  - backend/package.json          (Node.js/Express/ws dependency manifest)
-  - backend/package-lock.json     (Locked dependency versions)
-  - backend/server.js             (HTTP + WebSocket RFC 6455 server on port 5007)
-  - frontend/index.html           (Live Sync Hub UI markup)
-  - frontend/styles.css           (NutriPlan-themed responsive styling)
-  - frontend/app.js               (Native WebSocket client with auto-reconnect, RTT ping, typing indicator & frame inspector)
-  - frontend/favicon.svg          (NutriPlan leaf icon)
+Curated Experiment 7 files copied into Source Code/:
+- socket.js               <- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/socket.js
+- useRealtimeSync.js      <- Experiment 7 - Real-Time Web Application using WebSockets/web/src/useRealtimeSync.js
+- RealtimeStatusBar.jsx   <- Experiment 7 - Real-Time Web Application using WebSockets/web/src/RealtimeStatusBar.jsx
+
+Integrated existing app files modified for Socket.IO support:
+- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/server.js
+- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/trackerRoutes.js
+- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/groceryRoutes.js
+- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/routes/profileRoutes.js
+- Experiment 3 - Building the Frontend with React/web/src/App.jsx
+- Experiment 3 - Building the Frontend with React/web/src/App.css
+- shared/web/vite.config.js
+- shared/web/package.json
+- Experiment 2 - Building REST APIs with Express.js and MongoDB/backend/package.json
